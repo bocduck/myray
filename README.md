@@ -1,8 +1,13 @@
+Legal Disclaimer
+
+Export/import and/or use of cryptography software, cryptographic hooks, or technical details about cryptography may be restricted in some parts of the world.
+It is your responsibility to determine the legal status of your usage or participation.
+
 **This is AI work,use with caution**
 
 # Go VLESS HTTPUpgrade Server
 
->以下代码是一个最简go vless httpupgrade transport 服务端实现，其以反代形式工作在安全的tls web服务器背后，且在反代层以path做了安全认证，与现有客户端兼容。审计有无安全问题、性能问题。
+>...
 
 ## Usage - Quick Start
 Quick start with free IPv4 & IPv6 cert if you don't have a domain name
