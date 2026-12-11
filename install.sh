@@ -17,6 +17,7 @@ mv caddy mycaddy
 
 printf '
 {
+        key_type p384
         admin off
         auto_https disable_redirects
         ocsp_stapling off
