@@ -165,15 +165,17 @@ func handle(c net.Conn) {
 		//Not packing HTTP 101 because Shadowrocket not support
 		buf := make([]byte, 4096)
 		//VLESS Header is 0,0 , start from 2
+		var errW error
+		// Notice n=0 and err!=nil
 		n, err := dst.Read(buf[2:])
 		if n > 0 {
-			_, errW := c.Write(buf[:n+2])
-			if errW != nil {
-				errCh <- errW
-				return
-			}
+			_, errW = c.Write(buf[:n+2])
 		}
 		buf = nil
+		if errW != nil {
+			errCh <- errW
+			return
+		}
 
 		if err != nil {
 			errCh <- err
