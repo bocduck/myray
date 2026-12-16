@@ -145,17 +145,18 @@ func handle(c net.Conn) {
 		//First Read
 		//Safely drain bufio.Reader
 		//fmt.Printf("br:%d\n", br.Buffered())
+		var err error
 		n := br.Buffered()
 		if n > 0 {
-			_, errBr := io.CopyN(dst, br, int64(br.Buffered()))
-			if errBr != nil {
-				errCh <- errBr
-				return
-			}
+			_, err = io.CopyN(dst, br, int64(n))
 		}
 		br = nil
+		if err != nil {
+			errCh <- err
+			return
+		}
 
-		_, err := io.Copy(dst, c)
+		_, err = io.Copy(dst, c)
 		errCh <- err
 	}()
 
