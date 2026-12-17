@@ -15,6 +15,7 @@ import (
 var listenPath string
 
 var HTTP101 = []byte("HTTP/1.1 101 Switching Protocols\r\nConnection: Upgrade\r\nUpgrade: websocket\r\n\r\n")
+var HTTP403 = []byte("HTTP/1.1 403 Forbidden\r\nContent-Length: 0\r\n\r\n")
 
 func main() {
 	var listenNetwork string
@@ -57,6 +58,7 @@ func handle(c net.Conn) {
 	if req.URL.Path != listenPath ||
 		req.Header.Get("Upgrade") != "websocket" ||
 		req.Header.Get("Connection") != "Upgrade" {
+		c.Write(HTTP403)
 		return
 	}
 	req = nil
@@ -131,11 +133,12 @@ func handle(c net.Conn) {
 
 	target := net.JoinHostPort(host, port)
 	fmt.Printf("connect:" + target + "\n")
-	dst, err := net.Dial("tcp", target)
+	_dst, err := net.Dial("tcp", target)
 	if err != nil {
 		fmt.Println(err)
 		return
 	}
+	dst := _dst.(*net.TCPConn)//de-virt
 	defer dst.Close()
 
 	//双向转发
