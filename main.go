@@ -138,7 +138,7 @@ func handle(c net.Conn) {
 		fmt.Println(err)
 		return
 	}
-	dst := _dst.(*net.TCPConn)//de-virt
+	dst := _dst.(*net.TCPConn) //de-virt
 	defer dst.Close()
 
 	//双向转发
