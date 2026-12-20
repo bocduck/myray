@@ -11,12 +11,13 @@ It is your responsibility to determine the legal status of your usage or partici
 
 ## Usage - Quick Start
 Quick start with free IPv4 & IPv6 cert if you don't have a domain name
+1. Copy&Paste following commands to your Linux VPS
 ```
 curl https://raw.githubusercontent.com/bocduck/myray/refs/heads/main/install.sh | bash
 ```
-Copy output vless:// URL to your client software.
+2. Copy output vless:// URL to your client software.
 
-✅All done!
+3. ✅All done!
 
 Known work client software:
 
