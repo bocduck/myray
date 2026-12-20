@@ -15,6 +15,7 @@ Quick start with free IPv4 & IPv6 cert if you don't have a domain name
 curl https://raw.githubusercontent.com/bocduck/myray/refs/heads/main/install.sh | bash
 ```
 Copy output vless:// URL to your client software.
+✅All done!
 
 Known work client software:
 https://github.com/bocduck/myrayc
