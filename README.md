@@ -14,7 +14,7 @@ Quick start with free IPv4 & IPv6 cert if you don't have a domain name
 ```
 curl https://raw.githubusercontent.com/bocduck/myray/refs/heads/main/install.sh | bash
 ```
-Client connect via vless link output in console
+Copy output vless url to myrayc client or other client.
 
 ## Usage - Manual
 ### Setup Caddy Web TLS Reverse Proxy
@@ -28,7 +28,7 @@ YOUR_SERVER_DOMAIN_OR_IP {
 ```
 You may want replace secret_path with real secret, generate one using the code below
 ```
-openssl rand 16 | basenc --base64url | tr -d =
+openssl rand 24 | basenc --base64url | tr -d =
 ```
 ### Run Server
 ```
@@ -38,18 +38,9 @@ chmod +x myray
 
 nohup ./myray -s unix/@myray -path /secret_path >/dev/null 2>&1 &
 ```
-### Client Connect
+### Client Connect URL example
 ```
 vless://00000000-0000-0000-0000-000000000000@example.com:443?security=tls&type=httpupgrade&path=%2Fsecret_path&sni=example.com&udp=0
-```
-## Debug
-### Check if raw server works
-```
-curl --abstract-unix-socket myray ws://test/secret_path -v
-```
-### Check if final server works
-```
-curl wss://example.com/secret_path -v
 ```
 ## Build
 ```
