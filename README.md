@@ -24,7 +24,7 @@ https://github.com/bocduck/myrayc
 
 https://github.com/XTLS/xray-core
 
-App Store - Shadowrocket
+macOS iOS iPadOS - App Store - Shadowrocket
 ## Usage - Manual
 ### Setup Caddy Web TLS Reverse Proxy
 Caddyfile
