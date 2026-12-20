@@ -14,8 +14,12 @@ Quick start with free IPv4 & IPv6 cert if you don't have a domain name
 ```
 curl https://raw.githubusercontent.com/bocduck/myray/refs/heads/main/install.sh | bash
 ```
-Copy output vless url to myrayc client or other client.
+Copy output vless:// URL to your client software.
 
+Known work client software:
+https://github.com/bocduck/myrayc
+https://github.com/XTLS/xray-core
+App Store - Shadowrocket
 ## Usage - Manual
 ### Setup Caddy Web TLS Reverse Proxy
 Caddyfile
