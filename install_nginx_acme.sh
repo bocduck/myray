@@ -24,12 +24,12 @@ curl https://raw.githubusercontent.com/acmesh-official/acme.sh/master/acme.sh | 
 ~/.acme.sh/acme.sh --install-cert -d "${MYRAY_IPV4}" \
   --key-file       /etc/nginx/ipv4.key  \
   --fullchain-file /etc/nginx/ipv4.crt \
-  --reloadcmd     "systemctl restart nginx"
+  --reloadcmd     "systemctl reload nginx"
 
 ~/.acme.sh/acme.sh --install-cert -d "${MYRAY_IPV6}" \
   --key-file       /etc/nginx/ipv6.key  \
   --fullchain-file /etc/nginx/ipv6.crt \
-  --reloadcmd     "systemctl restart nginx"
+  --reloadcmd     "systemctl reload nginx"
 
 #openssl x509 -in /etc/nginx/ipv4.crt -noout -text
 #openssl x509 -in /etc/nginx/ipv6.crt -noout -text
@@ -93,7 +93,7 @@ echo "vless://00000000-0000-0000-0000-000000000000@${MYRAY_IPV4}:443?security=tl
 
 echo "vless://00000000-0000-0000-0000-000000000000@[${MYRAY_IPV6}]:443?security=tls&type=httpupgrade&path=%2F${MYRAY_RAND}&sni=${MYRAY_IPV6}&udp=0"
 
-systemctl restart nginx
+systemctl reload nginx
 
 cd ~
 myray/run
