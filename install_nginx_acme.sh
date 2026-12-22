@@ -1,6 +1,7 @@
 #myray nginx ip cert acme.sh
 
-apt install cron nginx -y
+apt install --no-install-recommends cron -y
+apt install nginx -y
 systemctl enable --now nginx
 
 export MYRAY_IPV4=$(curl -s4 ip.sb)
