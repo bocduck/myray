@@ -1,9 +1,13 @@
+#myray nginx ip cert acme.sh
+
 apt install cron nginx -y
 systemctl enable --now nginx
 
 export MYRAY_IPV4=$(curl -s4 ip.sb)
 export MYRAY_IPV6=$(curl -s6m 5 ip.sb)
 export MYRAY_RAND=$(openssl rand 24 | basenc --base64url | tr -d =)
+
+~/.acme.sh/acme.sh --uninstall
 
 curl https://raw.githubusercontent.com/acmesh-official/acme.sh/master/acme.sh | sh -s -- --install-online
 
