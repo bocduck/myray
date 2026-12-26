@@ -17,11 +17,14 @@ openssl req -x509 \
   -out ipv4.crt \
   -days 3650 \
   -nodes \
-  -subj "/CN=${MYRAY_IPV4}" \
+  -subj "/" \
   -addext "keyUsage=critical,digitalSignature" \
   -addext "extendedKeyUsage=serverAuth" \
-  -addext "basicConstraints=critical,CA:TRUE" \
-  -addext "subjectAltName=critical,IP:${MYRAY_IPV4}"
+  -addext "basicConstraints=critical,CA:FALSE" \
+  -addext "authorityKeyIdentifier=keyid:always" \
+  -addext "subjectKeyIdentifier=none" \
+  -addext "subjectAltName=critical,IP:${MYRAY_IPV4}" \
+  -addext "certificatePolicies=2.23.140.1.2.1"
 
 openssl req -x509 \
   -newkey ec \
@@ -31,11 +34,14 @@ openssl req -x509 \
   -out ipv6.crt \
   -days 3650 \
   -nodes \
-  -subj "/CN=${MYRAY_IPV6}" \
+  -subj "/" \
   -addext "keyUsage=critical,digitalSignature" \
   -addext "extendedKeyUsage=serverAuth" \
-  -addext "basicConstraints=critical,CA:TRUE" \
-  -addext "subjectAltName=critical,IP:${MYRAY_IPV6}"
+  -addext "basicConstraints=critical,CA:FALSE" \
+  -addext "authorityKeyIdentifier=keyid:always" \
+  -addext "subjectKeyIdentifier=none" \
+  -addext "subjectAltName=critical,IP:${MYRAY_IPV6}" \
+  -addext "certificatePolicies=2.23.140.1.2.1"
 
 #openssl x509 -in ipv4.crt -noout -text
 #openssl x509 -in ipv6.crt -noout -text
