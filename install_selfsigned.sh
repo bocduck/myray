@@ -17,7 +17,7 @@ openssl req -x509 \
   -out ipv4.crt \
   -days 3650 \
   -nodes \
-  -subj "/" \
+  -subj "/CN=${MYRAY_IPV4}" \
   -addext "keyUsage=critical,digitalSignature" \
   -addext "extendedKeyUsage=serverAuth" \
   -addext "basicConstraints=critical,CA:FALSE" \
@@ -34,7 +34,7 @@ openssl req -x509 \
   -out ipv6.crt \
   -days 3650 \
   -nodes \
-  -subj "/" \
+  -subj "/CN=${MYRAY_IPV6}" \
   -addext "keyUsage=critical,digitalSignature" \
   -addext "extendedKeyUsage=serverAuth" \
   -addext "basicConstraints=critical,CA:FALSE" \
