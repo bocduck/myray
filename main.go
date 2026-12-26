@@ -36,6 +36,10 @@ func main() {
 		// prevent default dual stack behavior
 		listenAddress = strings.TrimPrefix(listenAddress, "tcp6/")
 		listenNetwork = "tcp6"
+	} else if strings.HasPrefix(listenAddress, "tcp4/") {
+		// prevent default dual stack behavior
+		listenAddress = strings.TrimPrefix(listenAddress, "tcp4/")
+		listenNetwork = "tcp4"
 	} else {
 		listenNetwork = "tcp"
 	}
