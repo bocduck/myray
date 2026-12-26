@@ -29,17 +29,13 @@ func main() {
 	flag.StringVar(&tlsKey, "tls-key", "", "TLS key")
 	flag.Parse()
 
-	if strings.HasPrefix(listenAddress, "unix/") {
-		listenAddress = strings.TrimPrefix(listenAddress, "unix/")
-		listenNetwork = "unix"
-	} else if strings.HasPrefix(listenAddress, "tcp6/") {
-		// prevent default dual stack behavior
-		listenAddress = strings.TrimPrefix(listenAddress, "tcp6/")
-		listenNetwork = "tcp6"
-	} else if strings.HasPrefix(listenAddress, "tcp4/") {
-		// prevent default dual stack behavior
-		listenAddress = strings.TrimPrefix(listenAddress, "tcp4/")
-		listenNetwork = "tcp4"
+	// use "tcp6, tcp4" to prevent default dual stack behavior
+	if addr, ok := strings.CutPrefix(listenAddress, "unix/"); ok {
+		listenAddress, listenNetwork = addr, "unix"
+	} else if addr, ok := strings.CutPrefix(listenAddress, "tcp6/"); ok {
+		listenAddress, listenNetwork = addr, "tcp6"
+	} else if addr, ok := strings.CutPrefix(listenAddress, "tcp4/"); ok {
+		listenAddress, listenNetwork = addr, "tcp4"
 	} else {
 		listenNetwork = "tcp"
 	}
@@ -62,6 +58,7 @@ func main() {
 		ln, errLn = tls.Listen(listenNetwork, listenAddress, tlsConfig)
 	} else {
 		ln, errLn = net.Listen(listenNetwork, listenAddress)
+		fmt.Printf("Caution:\nTLS not enabled, it is designed to be used behind TLS.\nIgnore this if you have already setup reverse proxy.\n\n")
 	}
 	if errLn != nil {
 		panic(errLn)
