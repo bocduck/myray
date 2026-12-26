@@ -2,6 +2,7 @@ package main
 
 import (
 	"bufio"
+	"crypto/tls"
 	"encoding/binary"
 	"flag"
 	"fmt"
@@ -15,26 +16,53 @@ import (
 var listenPath string
 
 var HTTP101 = []byte("HTTP/1.1 101 Switching Protocols\r\nConnection: Upgrade\r\nUpgrade: websocket\r\n\r\n")
-var HTTP403 = []byte("HTTP/1.1 403 Forbidden\r\nContent-Length: 0\r\n\r\n")
+var HTTP404 = []byte("HTTP/1.1 404 Not Found\r\nContent-Type: text/html\r\nContent-Length: 146\r\n\r\n<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n")
 
 func main() {
 	var listenNetwork string
 	var listenAddress string
+	var tlsCert string
+	var tlsKey string
 	flag.StringVar(&listenAddress, "s", "127.0.0.1:8080", "Listen address")
 	flag.StringVar(&listenPath, "path", "/", "Listen path")
+	flag.StringVar(&tlsCert, "tls-cert", "", "TLS cert")
+	flag.StringVar(&tlsKey, "tls-key", "", "TLS key")
 	flag.Parse()
 
 	if strings.HasPrefix(listenAddress, "unix/") {
 		listenAddress = strings.TrimPrefix(listenAddress, "unix/")
 		listenNetwork = "unix"
+	} else if strings.HasPrefix(listenAddress, "tcp6/") {
+		// prevent default dual stack behavior
+		listenAddress = strings.TrimPrefix(listenAddress, "tcp6/")
+		listenNetwork = "tcp6"
 	} else {
 		listenNetwork = "tcp"
 	}
 
-	ln, err := net.Listen(listenNetwork, listenAddress)
-	if err != nil {
-		panic(err)
+	var ln net.Listener
+	var errLn error
+	if tlsCert != "" && tlsKey != "" {
+		cert, err := tls.LoadX509KeyPair(tlsCert, tlsKey)
+		if err != nil {
+			panic(err)
+		}
+
+		tlsConfig := &tls.Config{
+			Certificates:                []tls.Certificate{cert},
+			MinVersion:                  tls.VersionTLS13,
+			NextProtos:                  []string{"http/1.1"},
+			DynamicRecordSizingDisabled: true,
+		}
+
+		ln, errLn = tls.Listen(listenNetwork, listenAddress, tlsConfig)
+	} else {
+		ln, errLn = net.Listen(listenNetwork, listenAddress)
 	}
+	if errLn != nil {
+		panic(errLn)
+	}
+
 	fmt.Printf("listen:" + listenNetwork + listenAddress + listenPath + "\n")
 
 	for {
@@ -58,7 +86,7 @@ func handle(c net.Conn) {
 	if req.URL.Path != listenPath ||
 		req.Header.Get("Upgrade") != "websocket" ||
 		req.Header.Get("Connection") != "Upgrade" {
-		c.Write(HTTP403)
+		c.Write(HTTP404)
 		return
 	}
 	req = nil
