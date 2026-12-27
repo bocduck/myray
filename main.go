@@ -24,7 +24,7 @@ func main() {
 	var tlsCert string
 	var tlsKey string
 	flag.StringVar(&listenAddress, "s", "127.0.0.1:8080", "Listen address")
-	flag.StringVar(&listenPath, "path", "/", "Listen path")
+	flag.StringVar(&listenPath, "path", "/", "Listen path, start with /")
 	flag.StringVar(&tlsCert, "tls-cert", "", "TLS cert")
 	flag.StringVar(&tlsKey, "tls-key", "", "TLS key")
 	flag.Parse()
@@ -40,6 +40,10 @@ func main() {
 		listenNetwork = "tcp"
 	}
 
+	if listenPath == "/" {
+		fmt.Printf("[!] Path is /, it means no password.\n")
+	}
+
 	var ln net.Listener
 	var errLn error
 	if tlsCert != "" && tlsKey != "" {
@@ -49,8 +53,8 @@ func main() {
 		}
 
 		tlsConfig := &tls.Config{
-			Certificates:                []tls.Certificate{cert},
-			MinVersion:                  tls.VersionTLS13,
+			Certificates: []tls.Certificate{cert},
+			//MinVersion:                  tls.VersionTLS13,
 			NextProtos:                  []string{"http/1.1"},
 			DynamicRecordSizingDisabled: true,
 		}
@@ -58,13 +62,13 @@ func main() {
 		ln, errLn = tls.Listen(listenNetwork, listenAddress, tlsConfig)
 	} else {
 		ln, errLn = net.Listen(listenNetwork, listenAddress)
-		fmt.Printf("Caution:\nTLS not enabled, it is designed to be used behind TLS.\nIgnore this if you have already setup reverse proxy.\n\n")
+		fmt.Printf("[!] TLS is not enabled, it is designed to be used behind TLS. Ignore this if you have already setup TLS reverse proxy.\n")
 	}
 	if errLn != nil {
 		panic(errLn)
 	}
 
-	fmt.Printf("listen:" + listenNetwork + listenAddress + listenPath + "\n")
+	fmt.Printf("Listen:" + listenNetwork + listenAddress + listenPath + "\n")
 
 	for {
 		c, err := ln.Accept()
