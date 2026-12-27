@@ -36,40 +36,40 @@ curl https://raw.githubusercontent.com/acmesh-official/acme.sh/master/acme.sh | 
 #openssl x509 -in /etc/nginx/ipv6.crt -noout -text
 
 echo "
+server_tokens off;
+
+root /var/www/html;
+index index.html index.htm index.nginx-debian.html;
+location /${MYRAY_RAND} {
+ proxy_http_version 1.1;
+ proxy_set_header Upgrade websocket;
+ proxy_set_header Connection Upgrade;
+ proxy_read_timeout 2d;
+ proxy_send_timeout 2d;
+ proxy_pass http://unix:/tmp/myray:;
+ access_log off;
+}
+
+ssl_protocols TLSv1.2 TLSv1.3;
+ssl_ciphers ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305;
+ssl_prefer_server_ciphers off;
+ssl_session_timeout 1d;
+ssl_session_cache shared:MozSSL:10m;
+" > /etc/nginx/snippets/myray.conf
+
+echo "
 server{
  listen 0.0.0.0:443 ssl;
- ssl_protocols TLSv1.3;
- root /var/www/html;
  ssl_certificate /etc/nginx/ipv4.crt;
  ssl_certificate_key /etc/nginx/ipv4.key;
- index index.html index.htm index.nginx-debian.html;
- location /${MYRAY_RAND} {
-  proxy_http_version 1.1;
-  proxy_set_header Upgrade websocket;
-  proxy_set_header Connection Upgrade;
-  proxy_read_timeout 2d;
-  proxy_send_timeout 2d;
-  proxy_pass http://unix:/tmp/myray:;
-  access_log off;
- }
+ include /etc/nginx/snippets/myray.conf;
 }
 
 server{
  listen [::]:443 ssl;
- ssl_protocols TLSv1.3;
- root /var/www/html;
  ssl_certificate /etc/nginx/ipv6.crt;
  ssl_certificate_key /etc/nginx/ipv6.key;
- index index.html index.htm index.nginx-debian.html;
- location /${MYRAY_RAND} {
-  proxy_http_version 1.1;
-  proxy_set_header Upgrade websocket;
-  proxy_set_header Connection Upgrade;
-  proxy_read_timeout 2d;
-  proxy_send_timeout 2d;
-  proxy_pass http://unix:/tmp/myray:;
-  access_log off;
- }
+ include /etc/nginx/snippets/myray.conf;
 }" > /etc/nginx/sites-enabled/myray
 
 cd ~
