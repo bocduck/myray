@@ -29,7 +29,6 @@ printf '
 
 %s %s {
         tls {
-                protocols tls1.3 tls1.3
                 issuer acme {
                         profile shortlived
                 }
