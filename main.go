@@ -41,7 +41,8 @@ func main() {
 	}
 
 	if listenPath == "/" {
-		fmt.Printf("[!] Path is /, it means no password.\n")
+		//fmt.Printf("[!] Path is /, it means no password.\n")
+		panic("[!] Path is /, it means no password.")
 	}
 
 	var ln net.Listener
@@ -82,12 +83,18 @@ func main() {
 func handle(c net.Conn) {
 	defer c.Close()
 
-	br := bufio.NewReader(c)
+	// io.LimitedReader may fail silently
+	lr := &io.LimitedReader{R: c, N: 32768}
+	br := bufio.NewReader(lr)
 
 	req, err := http.ReadRequest(br)
 	if err != nil {
+		//fmt.Printf(err.Error() + "\n")
 		return
 	}
+
+	lr.N = (1 << 63) - 1
+
 	if req.URL.Path != listenPath ||
 		req.Header.Get("Upgrade") != "websocket" ||
 		req.Header.Get("Connection") != "Upgrade" {
