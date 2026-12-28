@@ -6,6 +6,8 @@ export MYRAY_IPV4=$(curl -s4 ip.sb)
 export MYRAY_IPV6=$(curl -s6m 5 ip.sb)
 export MYRAY_RAND=$(openssl rand 24 | basenc --base64url | tr -d =)
 
+cd /etc/nginx/
+
 openssl req -x509 \
   -newkey ec \
   -pkeyopt ec_paramgen_curve:secp384r1 \
@@ -40,11 +42,11 @@ openssl req -x509 \
   -addext "subjectAltName=critical,IP:${MYRAY_IPV6}" \
   -addext "certificatePolicies=2.23.140.1.2.1"
 
-#openssl x509 -in /etc/nginx/ipv4.crt -noout -text
-#openssl x509 -in /etc/nginx/ipv6.crt -noout -text
+#openssl x509 -in ipv4.crt -noout -text
+#openssl x509 -in ipv6.crt -noout -text
 
-export MYRAY_IPV4_SHA256=$(openssl x509 -in /etc/nginx/ipv4.crt -noout -fingerprint -sha256 | cut -d= -f2 | tr -d ':' | tr 'A-F' 'a-f')
-export MYRAY_IPV6_SHA256=$(openssl x509 -in /etc/nginx/ipv6.crt -noout -fingerprint -sha256 | cut -d= -f2 | tr -d ':' | tr 'A-F' 'a-f')
+export MYRAY_IPV4_SHA256=$(openssl x509 -in ipv4.crt -noout -fingerprint -sha256 | cut -d= -f2 | tr -d ':' | tr 'A-F' 'a-f')
+export MYRAY_IPV6_SHA256=$(openssl x509 -in ipv6.crt -noout -fingerprint -sha256 | cut -d= -f2 | tr -d ':' | tr 'A-F' 'a-f')
 echo $MYRAY_IPV4_SHA256
 echo $MYRAY_IPV6_SHA256
 
