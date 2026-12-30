@@ -1,6 +1,5 @@
-# Myray Server
-
-> A lightweight VLESS HTTPUpgrade server
+# Myray
+## Myray is a lightweight proxy. Compatible with CDN and client software that support VLESS HTTPUpgrade transport.
 
 ## Usage - Quick Start
 Quick start with free IPv4 & IPv6 cert if you don't have a domain name
