@@ -1,4 +1,4 @@
-# Myray
+# ![](https://github.com/bocduck/myray/raw/refs/heads/main/myray.svg)
 ## Myray is a lightweight proxy server.<br>Compatible with CDN and client software that support VLESS HTTPUpgrade transport.
 
 ## Usage - Quick Start
